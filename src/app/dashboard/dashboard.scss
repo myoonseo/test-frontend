@@ -1,0 +1,10 @@
+.dashboard-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 100dvh;
+  padding: 1rem;
+  box-sizing: border-box;
+}

@@ -1,0 +1,38 @@
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 1.5rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+mat-card-content {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+}
+
+.auth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 0.5rem 0.5rem;
+}
+
+.login-error {
+  margin: 0.25rem 0 0;
+  color: var(--mat-sys-error, #ba1a1a);
+  font-size: 0.875rem;
+  text-align: center;
+}

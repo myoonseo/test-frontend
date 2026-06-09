@@ -1,0 +1,41 @@
+<div class="auth-wrapper">
+  <mat-card class="auth-card">
+    <mat-card-header>
+      <mat-card-title>회원가입</mat-card-title>
+    </mat-card-header>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>아이디</mat-label>
+          <input matInput type="text" formControlName="username" placeholder="영문, 숫자 4자 이상" />
+          <mat-error>{{ errorMessage(registerForm.controls.username) }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>이메일</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="example@email.com" />
+          <mat-error>{{ errorMessage(registerForm.controls.email) }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>비밀번호</mat-label>
+          <input matInput type="password" formControlName="password" />
+          <mat-error>{{ errorMessage(registerForm.controls.password) }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>비밀번호 확인</mat-label>
+          <input matInput type="password" formControlName="passwordConfirm" />
+          <mat-error>{{ errorMessage(registerForm.controls.passwordConfirm) }}</mat-error>
+        </mat-form-field>
+      </mat-card-content>
+
+      <mat-card-actions class="auth-actions">
+        <button mat-flat-button color="primary" class="full-width"
+                [disabled]="registerForm.invalid" type="submit">회원가입</button>
+        <a mat-button routerLink="/login" class="full-width">로그인</a>
+      </mat-card-actions>
+    </form>
+  </mat-card>
+</div>

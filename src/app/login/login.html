@@ -1,0 +1,35 @@
+<div class="auth-wrapper">
+  <mat-card class="auth-card">
+    <mat-card-header>
+      <mat-card-title>로그인</mat-card-title>
+    </mat-card-header>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>이메일</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="example@email.com" />
+          <mat-error>{{ errorMessage(loginForm.controls.email) }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>비밀번호</mat-label>
+          <input matInput type="password" formControlName="password" />
+          <mat-error>{{ errorMessage(loginForm.controls.password) }}</mat-error>
+        </mat-form-field>
+
+        @if (loginError()) {
+          <p class="login-error">{{ loginError() }}</p>
+        }
+      </mat-card-content>
+
+      <mat-card-actions class="auth-actions">
+        <button mat-flat-button color="primary" class="full-width"
+                [disabled]="loginForm.invalid" type="submit">로그인</button>
+        <a mat-button routerLink="/register" class="full-width">회원가입</a>
+        <button mat-stroked-button color="accent" class="full-width"
+                type="button" (click)="onParallelLogin()">3쌍 병렬 로그인 테스트</button>
+      </mat-card-actions>
+    </form>
+  </mat-card>
+</div>
